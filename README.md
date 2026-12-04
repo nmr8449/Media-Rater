@@ -1,1 +1,9 @@
 # Media-Rater
+
+## Overview
+Media Rater is a desktop application that allows the user to keep a personal log of the movies, TV shows, and books they have consumed, along with a 1-5 star rating and an optional note for each. It is meant as a simple alternative to scattered notes or memory and a place to keep track of ratings for all types of media.
+
+## Use Case Diagram
+![Use Case Diagram](UML Diagrams/Use-Case-Diagram.png)
+
+## Build and Run Instructions
