@@ -8,7 +8,7 @@ Media Rater is a desktop application that allows the user to keep a personal log
 ![Add Rating Sequence Diagram](UML%20Diagrams/Add-Rating-Sequence.png)
 ![Search Ratings Sequence Diagram](UML%20Diagrams/Search-Ratings-Sequence.png)
 ![Browse Ratings Sequence Diagram](UML%20Diagrams/Browse-Ratings-Sequence.png)
-
+![Class Diagram](UML%20Diagrams/Class-Diagram.png)
 
 
 ## Build and Run Instructions
