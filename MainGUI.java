@@ -36,15 +36,15 @@ public class MainGUI{
     }
     
     public void helpAddRating(){
-        // TODO
+        // TODO: implement
     }
     
     public void helpSearch(){
-        // TODO
+        // TODO: implement
     }
     
     public void helpBrowse(){
-        // TODO
+        // TODO: implement
     }
 
     public static void main(String[] args){
