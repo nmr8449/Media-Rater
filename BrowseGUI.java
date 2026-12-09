@@ -93,16 +93,6 @@ public class BrowseGUI{
     }
 
     /** deletes selected rating */
-    /*public void helpDelete(){
-        if (selectedRating == null) {
-            JOptionPane.showMessageDialog(f1, "Select a rating in the table first.");
-        } else if (ratingManager.deleteRating(selectedRating)) {
-            display(ratingManager.getAllRatings());
-        } else {
-            JOptionPane.showMessageDialog(f1, "The rating could not be deleted.");
-        }
-    }*/
-    /** deletes selected rating */
     public void helpDelete() {
         if (selectedRating == null) {
             JOptionPane.showMessageDialog(f1, "Select a rating in the table first.", "No Selection", JOptionPane.WARNING_MESSAGE);

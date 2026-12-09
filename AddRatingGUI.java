@@ -17,7 +17,7 @@ public class AddRatingGUI {
     private JTextField length1Field;
     private JTextField length2Field;
     private JComboBox<Integer> ratingBox;
-    private JTextField noteField;
+    private JTextArea noteArea;
 
     public AddRatingGUI(RatingManager ratingManager, MainGUI mainGUI) {
 
@@ -25,7 +25,7 @@ public class AddRatingGUI {
         this.mainGUI = mainGUI;
 
         f1 = new JFrame("Media Rater: Add Rating");
-        f1.setSize(400, 400);
+        f1.setSize(600, 600);
         f1.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         f1.addWindowListener(new WindowAdapter() {
             @Override
@@ -50,8 +50,9 @@ public class AddRatingGUI {
         length1Field = new JTextField();
         length2Field = new JTextField();
         ratingBox = new JComboBox<>(new Integer[]{1, 2, 3, 4, 5});
-        ratingBox.setSelectedItem(3);
-        noteField = new JTextField();
+        noteArea = new JTextArea(2, 15);
+        noteArea.setLineWrap(true);
+        noteArea.setWrapStyleWord(true);
         typeBox.addActionListener(e -> updateLengthFields());
         updateLengthFields();
 
@@ -68,8 +69,16 @@ public class AddRatingGUI {
         inputPanel.add(length2Field);
         inputPanel.add(new JLabel("Rating (1-5 stars):"));
         inputPanel.add(ratingBox);
-        inputPanel.add(new JLabel("Note (optional):"));
-        inputPanel.add(noteField);
+        
+        JPanel notePanel = new JPanel(new GridLayout(1, 2, 10, 10));
+        JLabel noteLabel = new JLabel("Note (optional):");
+        noteLabel.setVerticalAlignment(SwingConstants.TOP);
+        notePanel.add(noteLabel);
+        notePanel.add(noteArea);
+
+        JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
+        centerPanel.add(inputPanel, BorderLayout.NORTH);
+        centerPanel.add(notePanel, BorderLayout.CENTER);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
         JButton cancelButton = new JButton("Cancel");
@@ -84,14 +93,14 @@ public class AddRatingGUI {
                 length1Field.getText(),
                 length2Field.getText(),
                 (Integer) ratingBox.getSelectedItem(),
-                noteField.getText()));
+                noteArea.getText()));
 
         buttonPanel.add(cancelButton);
         buttonPanel.add(resetButton);
         buttonPanel.add(saveButton);
 
         panel.add(title, BorderLayout.NORTH);
-        panel.add(inputPanel, BorderLayout.CENTER);
+        panel.add(centerPanel, BorderLayout.CENTER);
         panel.add(buttonPanel, BorderLayout.SOUTH);
 
         f1.add(panel);
@@ -153,8 +162,8 @@ public class AddRatingGUI {
         typeBox.setSelectedIndex(0);
         titleField.setText("");
         genreField.setText("");
-        ratingBox.setSelectedItem(3);
-        noteField.setText("");
+        ratingBox.setSelectedItem(1);
+        noteArea.setText("");
         updateLengthFields();
     }
 
