@@ -23,6 +23,10 @@ public class MainGUI{
         JButton searchButton = new JButton("Search Ratings");
         JButton browseButton = new JButton("Browse Ratings");
         
+        addButton.addActionListener(e -> helpAddRating());
+        searchButton.addActionListener(e -> helpSearch());
+        browseButton.addActionListener(e -> helpBrowse());
+
         panel.add(title);
         panel.add(addButton);
         panel.add(searchButton);
@@ -36,15 +40,18 @@ public class MainGUI{
     }
     
     public void helpAddRating(){
-        // TODO: implement
+        f1.setVisible(false);
+        new AddRatingGUI().show();
     }
     
     public void helpSearch(){
-        // TODO: implement
+        f1.setVisible(false);
+        new SearchGUI().show();
     }
     
     public void helpBrowse(){
-        // TODO: implement
+        f1.setVisible(false);
+        new BrowseGUI().show();
     }
 
     public static void main(String[] args){
