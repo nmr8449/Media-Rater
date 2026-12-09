@@ -10,6 +10,8 @@ public class MainGUI{
         f1 = new JFrame("Media Rater");
         f1.setSize(400, 400);
         f1.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f1.setLocationRelativeTo(null);
+
         f1.setLayout(new FlowLayout());
         
         JPanel panel = new JPanel();
@@ -40,17 +42,17 @@ public class MainGUI{
     }
     
     public void helpAddRating(){
-        f1.setVisible(false);
+        f1.dispose();
         new AddRatingGUI().show();
     }
     
     public void helpSearch(){
-        f1.setVisible(false);
+        f1.dispose();
         new SearchGUI().show();
     }
     
     public void helpBrowse(){
-        f1.setVisible(false);
+        f1.dispose();
         new BrowseGUI().show();
     }
 
