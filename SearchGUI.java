@@ -1,21 +1,30 @@
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
+import java.util.List;
 
 public class SearchGUI{
     
+    private RatingManager ratingManager;
+    private MainGUI mainGUI;
+
     private JFrame f1;
     private JTextField searchField;
 
     private DefaultListModel<String> resultModel;
     private JList<String> resultList;
 
-    private ArrayList<String> ratings;
+    private List<MediaRating> ratings;
 
-    public SearchGUI() {
+
+    public SearchGUI(RatingManager ratingManager, MainGUI mainGUI) {
         
+        this.ratingManager = ratingManager;
+        this.mainGUI = mainGUI;
+        this.ratings = new ArrayList<>();
+
         f1 = new JFrame("Media Rater: Search Ratings");
-        f1.setSize(400, 560);
+        f1.setSize(600, 600);
         f1.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         f1.setLocationRelativeTo(null);
         f1.setLayout(new BorderLayout());
@@ -69,37 +78,68 @@ public class SearchGUI{
     }
 
     public void search(){
-        // TODO: implement
-    }
-
-    public void selectRating(MediaRating rating){
-        // TODO: implement
+        String query = searchField.getText().trim();
+        if(query.isEmpty()){
+            JOptionPane.showMessageDialog(f1, "Enter a title");
+            return;
+        }
+        ratings = ratingManager.searchByTitle(query);
+        display();
     }
     
-    public void helpDelete(){
-        // TODO: implement
+    public void helpDelete() {
+    int selectedIndex = resultList.getSelectedIndex();
+    if (selectedIndex < 0 || ratings == null || selectedIndex >= ratings.size()) {
+        JOptionPane.showMessageDialog(f1, "Please select a rating to delete.", "No Selection", JOptionPane.WARNING_MESSAGE);
+        return;
+    } 
+
+    MediaRating selected = ratings.get(selectedIndex);
+    int confirm = JOptionPane.showConfirmDialog(f1, "Delete \"" + selected.getTitle() + "\"?", "Confirm Delete", JOptionPane.YES_NO_OPTION);
+    
+    if (confirm == JOptionPane.YES_OPTION) {
+        if (ratingManager.deleteRating(selected)) { 
+            ratings.remove(selectedIndex);
+            display();
+        } else {
+            JOptionPane.showMessageDialog(f1, "Could not delete rating.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
+}
 
     public void display(){
-        // TODO: implement
+        resultModel.clear();
+        if(ratings == null || ratings.isEmpty())
+            resultModel.addElement("No matching ratings");
+        else{
+            for(MediaRating r : ratings){
+                resultModel.addElement(r.toString());
+            }
+        }
+
     }
     
     public void resetFields(){
         // TODO: implement
     }
     
-    public void cancel(){
-        // TODO: implement
+    public void cancel() {
+        close();
     }
 
-    public void close(){
-        // TODO: implement
+    public void close() {
+        f1.dispose();
+        if (mainGUI != null) {
+            mainGUI.show();
+        }
     }
     
 
-    public static void main(String[] args){
-        SearchGUI gui = new SearchGUI();
-        gui.show();
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            RatingManager manager = new RatingManager(new DataFile("ratings.txt"));
+            new SearchGUI(manager, null).show();
+        });
     }
 }
 

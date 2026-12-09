@@ -50,7 +50,7 @@ public class MainGUI{
     
     public void helpSearch(){
         f1.dispose();
-        new SearchGUI().show();
+        new SearchGUI(ratingManager, this).show();
     }
     
     public void helpBrowse(){

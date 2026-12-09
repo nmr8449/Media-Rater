@@ -93,7 +93,7 @@ public class BrowseGUI{
     }
 
     /** deletes selected rating */
-    public void helpDelete(){
+    /*public void helpDelete(){
         if (selectedRating == null) {
             JOptionPane.showMessageDialog(f1, "Select a rating in the table first.");
         } else if (ratingManager.deleteRating(selectedRating)) {
@@ -101,7 +101,30 @@ public class BrowseGUI{
         } else {
             JOptionPane.showMessageDialog(f1, "The rating could not be deleted.");
         }
-    }
+    }*/
+    /** deletes selected rating */
+    public void helpDelete() {
+        if (selectedRating == null) {
+            JOptionPane.showMessageDialog(f1, "Select a rating in the table first.", "No Selection", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(
+                f1,
+                "Delete \"" + selectedRating.getTitle() + "\"?",
+                "Confirm Delete",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            if (ratingManager.deleteRating(selectedRating)) {
+                selectedRating = null;
+                display(ratingManager.getAllRatings());
+            } else {
+                JOptionPane.showMessageDialog(f1, "The rating could not be deleted.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+}
+
 
     /** close screen and show main GUI */
     public void close(){
