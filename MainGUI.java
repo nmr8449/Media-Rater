@@ -4,9 +4,11 @@ import java.awt.*;
 public class MainGUI{
     
     private JFrame f1;
+    private RatingManager ratingManager;
 
     public MainGUI() {
-        
+        this.ratingManager = new RatingManager(new DataFile("ratings.txt"));
+
         f1 = new JFrame("Media Rater");
         f1.setSize(400, 400);
         f1.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -43,7 +45,7 @@ public class MainGUI{
     
     public void helpAddRating(){
         f1.dispose();
-        new AddRatingGUI().show();
+        new AddRatingGUI(ratingManager, this).show();
     }
     
     public void helpSearch(){
@@ -53,7 +55,7 @@ public class MainGUI{
     
     public void helpBrowse(){
         f1.dispose();
-        new BrowseGUI().show();
+        new BrowseGUI(ratingManager, this).show();
     }
 
     public static void main(String[] args){

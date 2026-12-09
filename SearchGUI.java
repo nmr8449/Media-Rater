@@ -96,7 +96,6 @@ public class SearchGUI{
         // TODO: implement
     }
     
-   
 
     public static void main(String[] args){
         SearchGUI gui = new SearchGUI();

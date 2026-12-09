@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-public class RatingManager {
-
-=======
 import java.util.ArrayList;
 import java.util.List;
 public class RatingManager {
@@ -13,7 +9,7 @@ public class RatingManager {
         this.dataFile = dataFile;
     }
 
-    /** saves new ratijg */
+    /** saves new rating */
     public boolean addRating(MediaRating rating) {
         return dataFile.writeRating(rating);
     }
@@ -40,5 +36,4 @@ public class RatingManager {
     public boolean deleteRating(MediaRating rating) {
         return dataFile.removeRating(rating);
     }
->>>>>>> 3ce8b97fd66622080670563a346c61d146992722
 }
