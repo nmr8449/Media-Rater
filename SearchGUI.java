@@ -15,7 +15,7 @@ public class SearchGUI {
     private MainGUI mainGUI;
     private MediaRating selectedRating;
 
-    private JFrame frame;
+    private JFrame f1;
     private JTextField titleField;
     private JTable table;
     private DefaultTableModel tableModel;
@@ -25,9 +25,9 @@ public class SearchGUI {
         this.ratingManager = ratingManager;
         this.mainGUI = mainGUI;
 
-        frame = new JFrame("Media Rater - Search Ratings");
-        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-        frame.addWindowListener(new WindowAdapter() {
+        f1 = new JFrame("Media Rater: Search Ratings");
+        f1.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        f1.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
                 cancel();
@@ -56,23 +56,23 @@ public class SearchGUI {
             selectRating(row < 0 ? null : displayed.get(row));
         });
 
-        JButton deleteButton = new JButton("Delete Selected");
-        JButton backButton = new JButton("Back");
+        JButton cancelButton = new JButton("Cancel");
+        JButton deleteButton = new JButton("Delete");
+        cancelButton.addActionListener(e -> cancel());
         deleteButton.addActionListener(e -> helpDelete());
-        backButton.addActionListener(e -> cancel());
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+        buttons.add(cancelButton);
         buttons.add(deleteButton);
-        buttons.add(backButton);
 
-        frame.add(searchBar, BorderLayout.NORTH);
-        frame.add(new JScrollPane(table), BorderLayout.CENTER);
-        frame.add(buttons, BorderLayout.SOUTH);
-        frame.setSize(800, 450);
-        frame.setLocationRelativeTo(null);
+        f1.add(searchBar, BorderLayout.NORTH);
+        f1.add(new JScrollPane(table), BorderLayout.CENTER);
+        f1.add(buttons, BorderLayout.SOUTH);
+        f1.setSize(800, 450);
+        f1.setLocationRelativeTo(null);
     }
 
     public void show() {
-        frame.setVisible(true);
+        f1.setVisible(true);
     }
 
     /** search ratings by title */
@@ -98,11 +98,11 @@ public class SearchGUI {
     /** deletes selected rating */
     public void helpDelete() {
         if (selectedRating == null) {
-            JOptionPane.showMessageDialog(frame, "Select a rating in the table first.");
+            JOptionPane.showMessageDialog(f1, "Select a rating in the table first.");
         } else if (ratingManager.deleteRating(selectedRating)) {
             display(ratingManager.searchByTitle(titleField.getText()));
         } else {
-            JOptionPane.showMessageDialog(frame, "The rating could not be deleted.");
+            JOptionPane.showMessageDialog(f1, "The rating could not be deleted.");
         }
     }
 
@@ -118,7 +118,7 @@ public class SearchGUI {
 
     /** closes screen and shows main GUI again */
     public void close() {
-        frame.dispose();
+        f1.dispose();
         mainGUI.show();
     }
 }

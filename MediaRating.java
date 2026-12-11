@@ -92,25 +92,4 @@ public class MediaRating {
     private static String plural(int n, String word) {
         return n + " " + word + (n == 1 ? "" : "s");
     }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof MediaRating)) {
-            return false;
-        }
-        return ratingID != null && ratingID.equals(((MediaRating) o).ratingID);
-    }
-
-    @Override
-    public int hashCode() {
-        return ratingID == null ? 0 : ratingID.hashCode();
-    }
-
-    @Override
-    public String toString() {
-        return type + ": " + title + " (" + rating + "/5)";
-    }
 }

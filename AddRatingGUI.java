@@ -173,12 +173,10 @@ public class AddRatingGUI {
     }
 
     /** close screen, show main GUI */
-   public void close() {
-    f1.dispose();
-    if (mainGUI != null) {
+    public void close() {
+        f1.dispose();
         mainGUI.show();
     }
-}
 
     /** string to number */
     private int toNumber(String text) {
@@ -188,14 +186,4 @@ public class AddRatingGUI {
             return -1;
         }
     }
-
-    public static void main(String[] args) {
-    SwingUtilities.invokeLater(() -> {
-        DataFile dataFile = new DataFile("ratings.txt");
-        RatingManager manager = new RatingManager(dataFile);
-        AddRatingGUI gui = new AddRatingGUI(manager, null);
-        gui.show();
-    });
-}
-
 }

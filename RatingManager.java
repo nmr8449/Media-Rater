@@ -5,8 +5,8 @@ public class RatingManager {
     private List<MediaRating> ratings = new ArrayList<>();
     private DataFile dataFile;
 
-    public RatingManager(DataFile dataFile) {
-        this.dataFile = dataFile;
+    public RatingManager() {
+        this.dataFile = new DataFile("ratings.txt");
     }
 
     /** saves new rating */

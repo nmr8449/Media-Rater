@@ -7,7 +7,7 @@ public class MainGUI{
     private RatingManager ratingManager;
 
     public MainGUI() {
-        this.ratingManager = new RatingManager(new DataFile("ratings.txt"));
+        this.ratingManager = new RatingManager();
 
         f1 = new JFrame("Media Rater");
         f1.setSize(400, 400);
