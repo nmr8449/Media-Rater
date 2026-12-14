@@ -10,3 +10,13 @@ Media Rater is a desktop application that allows the user to keep a personal log
 * **Delete Records:** Easily remove entries from your list.
 * **Offline Persistence:** Automatically saves and loads all records from a local `.txt` file.
 * **Input Validation:** Ensures complete and properly formatted entries before saving to disk.
+
+## Build and Run Instructions
+Requires Java 11 or newer. From the project folder:
+
+```bash
+javac -d out *.java
+java -cp out MainGUI
+```
+
+Ratings are saved to `ratings.txt` in the folder you run the program from.
